@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wajih — Frontend & CMS Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="noise-overlay"></div>
+  <div class="bg-base"></div>
+  <div class="bg-glow" id="bgGlow"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div id="modalBox" class="modal-box">
+      <button id="modalClose" class="modal-close">&#x2715;</button>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" style="display:none;" />
+        <div id="modalPlaceholder" class="modal-placeholder">
+          <div class="modal-placeholder-inner">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(167,139,250,0.4)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Project Preview</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div id="modalTags" class="modal-tags"></div>
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalDesc" class="modal-desc"></p>
+        <div id="modalLinks" class="modal-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="navbar">
+    <a href="#home" class="logo">Wa<span>jih</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.link/erirxj" target="_blank" rel="noopener" class="btn-hire">Hire Me</a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about"    onclick="closeMobileMenu()">About</a></li>
+      <li><a href="#projects" onclick="closeMobileMenu()">Projects</a></li>
+      <li><a href="#skills"   onclick="closeMobileMenu()">Skills</a></li>
+      <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+      <li><a href="#contact"  onclick="closeMobileMenu()">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge" id="heroBadge">
+        <span class="badge-dot"></span>
+        <span>AVAILABLE FOR PROJECTS</span>
+      </div>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="title-line" id="titleLine1">Frontend &amp;</span>
+        <span class="title-line title-dim" id="titleLine2">CMS Developer</span>
+      </h1>
+      <p class="hero-desc" id="heroDesc">
+        I build modern, responsive websites and CMS-powered platforms
+        for businesses and startups — specializing in WordPress, Shopify
+        and custom frontend development.
+      </p>
+      <div class="hero-btns" id="heroBtns">
+        <a href="#projects" class="btn-primary">
+          <span>View Projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://wa.link/erirxj" target="_blank" rel="noopener" class="btn-outline">Contact Me</a>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="hs-item"><strong>30+</strong><span>Projects</span></div>
+        <div class="hs-divider"></div>
+        <div class="hs-item"><strong>2+</strong><span>Years Exp.</span></div>
+        <div class="hs-divider"></div>
+        <div class="hs-item"><strong>25+</strong><span>Clients</span></div>
+      </div>
+    </div>
+    <div class="hero-floats" id="heroFloats">
+      <div class="float-pill fp1"><span class="fp-dot"></span>WordPress</div>
+      <div class="float-pill fp2"><span class="fp-dot"></span>Shopify</div>
+      <div class="float-pill fp3"><span class="fp-dot"></span>Next.js</div>
+      <div class="float-pill fp4"><span class="fp-dot"></span>GoHighLevel</div>
+      <div class="float-pill fp5"><span class="fp-dot"></span>HTML/CSS/JS</div>
+    </div>
+    <div class="scroll-hint" id="scrollHint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <p class="section-eyebrow">ABOUT ME</p>
+      <h2 class="section-title">Crafting modern websites <span class="text-purple">&amp; CMS solutions</span></h2>
+      <div class="about-grid">
+        <div class="about-left">
+          <p>I'm <strong>Wajih</strong>, a Custom Frontend &amp; CMS Developer focused on building fast, responsive and scalable websites. With a strong eye for design and clean code, I help businesses establish a powerful online presence.</p>
+          <br/>
+          <p>I work with modern tools and proven CMS platforms to deliver websites that are easy to manage, visually stunning, and built to perform.</p>
+          <ul class="about-list">
+            <li>Clean &amp; structured code</li>
+            <li>Responsive modern design</li>
+            <li>CMS-powered websites</li>
+            <li>Business-focused web solutions</li>
+          </ul>
+          <a href="https://wa.link/erirxj" target="_blank" rel="noopener" class="btn-primary about-cta">Let's Talk</a>
+        </div>
+        <div class="about-right">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-num" data-target="30">0+</div><div class="stat-label">Projects Completed</div></div>
+            <div class="stat-card"><div class="stat-num" data-target="2">0+</div><div class="stat-label">Years Experience</div></div>
+            <div class="stat-card"><div class="stat-num" data-target="25">0+</div><div class="stat-label">Happy Clients</div></div>
+            <div class="stat-card"><div class="stat-num" data-target="100" data-suffix="%">0%</div><div class="stat-label">Client Satisfaction</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="container">
+      <p class="section-eyebrow">FEATURED WORK</p>
+      <h2 class="section-title"><span>Featured</span> <span class="text-purple-dim">projects</span></h2>
+      <div class="projects-grid">
+
+        <div class="project-card" data-title="WordPress Business Website" data-desc="A fully custom WordPress website for a local business. Includes responsive design, custom post types, contact forms, SEO optimization and a fast mobile-first layout. The client can easily update content themselves via a clean admin dashboard." data-tags="WordPress,PHP,CSS,ACF,SEO" data-live="https://kitchenlinx.com/" data-github="#" data-img="">
+          <div class="card-thumb thumb-1">
+            <div class="thumb-mock"><div class="tm-bar"></div><div class="tm-chart"></div><div class="tm-rows"><div class="tm-row"></div><div class="tm-row"></div><div class="tm-row short"></div></div></div>
+            <div class="card-hover-overlay"><span>View Details &#8599;</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><h3>WordPress Business Website</h3><span class="card-arrow">&#8599;</span></div>
+            <p>Custom WordPress site with responsive design, SEO optimization and easy content management.</p>
+            <div class="card-tags"><span>WordPress</span><span>PHP</span><span>CSS</span><span>SEO</span></div>
+          </div>
+        </div>
+
+        <div class="project-card" data-title="Shopify Fashion Store" data-desc="A high-converting Shopify store for a fashion brand. Features a custom Liquid theme, product filtering, size guides, dynamic cart and fully optimized mobile checkout. Integrated with Shopify Payments and email marketing tools." data-tags="Shopify,Liquid,JavaScript,CSS" data-live="https://skandaaz.com/" data-github="#" data-img="">
+          <div class="card-thumb thumb-4">
+            <div class="thumb-mock"><div class="tm-products"><div class="tm-product"></div><div class="tm-product"></div><div class="tm-product"></div><div class="tm-product"></div></div></div>
+            <div class="card-hover-overlay"><span>View Details &#8599;</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><h3>Shopify Fashion Store</h3><span class="card-arrow">&#8599;</span></div>
+            <p>High-converting Shopify store with custom Liquid theme, product filtering and mobile checkout.</p>
+            <div class="card-tags"><span>Shopify</span><span>Liquid</span><span>JavaScript</span><span>CSS</span></div>
+          </div>
+        </div>
+
+        <div class="project-card" data-title="Real Estate Landing Page" data-desc="A modern real estate landing page built with HTML, CSS and JavaScript. Features property listings, an inquiry form, Google Maps integration and a clean mobile-responsive layout. Designed to generate leads and showcase properties effectively." data-tags="HTML,CSS,JavaScript,Responsive" data-live="https://tawkeed.ae/" data-github="#" data-img="">
+          <div class="card-thumb thumb-2">
+            <div class="thumb-mock"><div class="tm-header">Property Listings</div><div class="tm-realestate"><div class="tm-big-img"></div><div class="tm-small-imgs"><div></div><div></div></div></div></div>
+            <div class="card-hover-overlay"><span>View Details &#8599;</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><h3>Real Estate Landing Page</h3><span class="card-arrow">&#8599;</span></div>
+            <p>Modern real estate page with property listings, inquiry form and Google Maps integration.</p>
+            <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></div>
+          </div>
+        </div>
+
+        <div class="project-card" data-title="GHL Landing Page"
+          data-desc="A high-converting landing page built inside GoHighLevel for a coaching/service business. Includes a compelling hero section, lead capture form, testimonials, pricing section and a strong call-to-action. Fully mobile responsive and connected to GHL's built-in CRM for automatic lead tracking."
+          data-tags="GoHighLevel,Landing Page,CRM,Lead Gen" data-live="https://staging.exeext.com" data-github="#" data-img="">
+          <div class="card-thumb thumb-3">
+            <div class="thumb-mock">
+              <div class="tm-header">GHL Landing Page</div>
+              <div class="tm-lines">
+                <div class="tl"></div>
+                <div class="tl short"></div>
+                <div class="tl"></div>
+              </div>
+              <div class="tm-cta"></div>
+            </div>
+            <div class="card-hover-overlay"><span>View Details &#8599;</span></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top"><h3>GHL Landing Page</h3><span class="card-arrow">&#8599;</span></div>
+            <p>High-converting GoHighLevel landing page with lead capture form, CRM integration and mobile-responsive design.</p>
+            <div class="card-tags"><span>GoHighLevel</span><span>Landing Page</span><span>CRM</span><span>Lead Gen</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="container">
+      <p class="section-eyebrow">TECH STACK</p>
+      <h2 class="section-title">Tools &amp; <span class="text-purple-dim">technologies</span></h2>
+      <div class="skills-grid">
+        <div class="skill-card"><div class="skill-icon si-html"><span>&lt;/&gt;</span></div><span>HTML5</span></div>
+        <div class="skill-card"><div class="skill-icon si-css"><span>#</span></div><span>CSS3</span></div>
+        <div class="skill-card"><div class="skill-icon si-js"><span>JS</span></div><span>JavaScript</span></div>
+        <div class="skill-card"><div class="skill-icon si-next"><span>N</span></div><span>Next.js</span></div>
+        <div class="skill-card"><div class="skill-icon si-php"><span>PHP</span></div><span>PHP</span></div>
+        <div class="skill-card"><div class="skill-icon si-ghl"><span>GHL</span></div><span>GoHighLevel</span></div>
+        <div class="skill-card"><div class="skill-icon si-wp"><span>WP</span></div><span>WordPress</span></div>
+        <div class="skill-card"><div class="skill-icon si-shopify"><span>S</span></div><span>Shopify</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <p class="section-eyebrow">WHAT I DO</p>
+      <h2 class="section-title"><span>My</span> <span class="text-purple-dim">services</span></h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="svc-icon svc-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Custom Frontend Dev</h3>
+          <p>Pixel-perfect, responsive websites built with HTML, CSS and JavaScript — fast, clean and cross-browser compatible.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon svc-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h3>WordPress Development</h3>
+          <p>Custom WordPress themes, plugins and full websites with flexible content management and SEO-ready structure.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon svc-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
+          <h3>Shopify &amp; E-Commerce</h3>
+          <p>Professional Shopify stores and WooCommerce setups with custom themes, product pages and optimized checkout.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon svc-orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h3>GHL Landing Pages</h3>
+          <p>High-converting landing pages built inside GoHighLevel with lead capture forms, CRM integration and mobile-responsive design to grow your business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="section-eyebrow">GET IN TOUCH</p>
+      <h2 class="section-title"><span>Let's</span> <span class="text-purple-dim">work together</span></h2>
+      <div class="contact-wrap">
+
+        <!-- LEFT: FORM -->
+        <div class="contact-form-box">
+          <div class="cf-header">
+            <h3>Send me a message</h3>
+            <p>Fill the form and I'll reply to <strong>fasihsami0806@gmail.com</strong> within 24 hours.</p>
+          </div>
+          <div class="cf-fields">
+            <div class="cf-row">
+              <div class="cf-group">
+                <label>Your Name</label>
+                <input id="cfName" type="text" placeholder="Your name" class="cf-input" />
+              </div>
+              <div class="cf-group">
+                <label>Your Email</label>
+                <input id="cfEmail" type="email" placeholder="your@email.com" class="cf-input" />
+              </div>
+            </div>
+            <div class="cf-group">
+              <label>Subject</label>
+              <input id="cfSubject" type="text" placeholder="Project inquiry..." class="cf-input" />
+            </div>
+            <div class="cf-group">
+              <label>Message</label>
+              <textarea id="cfMessage" placeholder="Tell me about your project..." class="cf-input cf-textarea" rows="5"></textarea>
+            </div>
+          </div>
+          <div id="cfStatus" class="cf-status"></div>
+          <button id="cfBtn" class="cf-submit">
+            <span id="cfBtnText">Send Message</span>
+            <span id="cfSpinner" class="cf-spinner" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </span>
+            <svg id="cfBtnArrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+        <!-- RIGHT: INFO -->
+        <div class="contact-info-box">
+          <div class="ci-card">
+            <div class="ci-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <p class="ci-label">Email</p>
+              <a href="mailto:fasihsami0806@gmail.com" class="ci-value">fasihsami0806@gmail.com</a>
+            </div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012 .94h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.81a16 16 0 006.29 6.29l1.23-1.23a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <p class="ci-label">Phone / WhatsApp</p>
+              <a href="https://wa.link/erirxj" target="_blank" rel="noopener" class="ci-value">+92 317 025 3975</a>
+            </div>
+          </div>
+          <div class="ci-card">
+            <div class="ci-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="ci-label">Location</p>
+              <p class="ci-value">Pakistan &#127477;&#127472;</p>
+            </div>
+          </div>
+          <div class="ci-socials">
+            <p class="ci-label" style="margin-bottom:12px;">Connect</p>
+            <div class="ci-social-row">
+              <a href="https://wa.link/erirxj" target="_blank" rel="noopener" class="ci-social-btn ci-whatsapp" title="WhatsApp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+              </a>
+              <a href="https://www.linkedin.com/in/hafiz-wajih-uddin-b73595378" target="_blank" rel="noopener" class="ci-social-btn" title="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="ci-available">
+            <div class="ci-avail-dot"></div>
+            <p>Currently available for freelance projects</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#home" class="logo">Wa<span>jih</span></a>
+        <p>&#169; 2025 Wajih. All rights reserved.</p>
+        <a href="#home" class="footer-back">Back to top &#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
